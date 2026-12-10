@@ -13,7 +13,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "migrate": "node scripts/migrate.js",
-    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "test": "node --test --test-force-exit --test-concurrency=1 \"test/**/*.test.js\"",
     "audit": "npm audit --audit-level=high"
   },
   "dependencies": {
