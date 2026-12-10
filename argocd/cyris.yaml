@@ -1,0 +1,28 @@
+# Application ArgoCD (prod) du site Cyris.
+# À appliquer : kubectl apply -f argocd/cyris.yaml -n argocd
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cyris
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: siteweb
+  source:
+    repoURL: https://github.com/emmguardia/Cyris-Site
+    targetRevision: main
+    path: charts/cyris
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cyris
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

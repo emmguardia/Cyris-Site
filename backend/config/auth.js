@@ -1,0 +1,120 @@
+import { betterAuth } from 'better-auth';
+import mysql from 'mysql2/promise';           // pool promise → raw queries dans les hooks
+import { createKysely, connectionOptions, forceUtc } from '../db/kysely.js';
+
+/* ── Instance Kysely pour Better Auth ────────────────────────────────── */
+const kyselyDb = createKysely(5);
+
+/* ── Pool promise pour les requêtes raw dans les hooks ────────────────── */
+const pool = forceUtc(mysql.createPool({
+  ...connectionOptions(),
+  waitForConnections: true,
+  connectionLimit:  3,
+}));
+
+/* ── Rôle d'un email : liste blanche (allowed_email), sinon domaine autorisé ──
+ * Retourne le rôle, ou null si l'adresse n'est pas autorisée.
+ * ─────────────────────────────────────────────────────────────────────── */
+async function checkAllowedEmail(email) {
+  const [rows] = await pool.execute(
+    'SELECT role FROM allowed_email WHERE email = ? LIMIT 1',
+    [email.toLowerCase()]
+  );
+  if (rows.length) return rows[0].role;
+  // Sinon : tout compte d'un domaine autorisé (ex. guardiaschool.fr) entre comme membre.
+  const domain = email.toLowerCase().split('@')[1];
+  const allowed = (process.env.ALLOWED_EMAIL_DOMAINS || '')
+    .split(',').map(d => d.trim().toLowerCase()).filter(Boolean);
+  return domain && allowed.includes(domain) ? 'membre' : null;
+}
+
+/* ── Better Auth ─────────────────────────────────────────────────── */
+export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL || 'https://cyris.fr',
+  secret:  process.env.BETTER_AUTH_SECRET,
+  trustedOrigins: [
+    process.env.BETTER_AUTH_URL || 'https://cyris.fr',
+  ],
+
+  /* ── IP réelle depuis les headers nginx ─────────────────────────── */
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ['cf-connecting-ip', 'x-forwarded-for', 'x-real-ip'],
+    },
+  },
+
+  /* ── Rate limiting : par IP réelle, seuils adaptés ──────────────── */
+  rateLimit: {
+    window: 60,   // fenêtre de 60 secondes
+    max:    300,  // 300 req / minute / IP (session polling inclus)
+    customRules: {
+      '/sign-in/social': { window: 60, max: 10 },
+      '/sign-up/email':  { window: 60, max: 5  },
+    },
+  },
+
+  database: {
+    db:   kyselyDb,
+    type: 'mysql',
+  },
+
+  socialProviders: {
+    google: {
+      clientId:     process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    },
+  },
+
+  user: {
+    additionalFields: {
+      role: {
+        type:         'string',
+        defaultValue: 'membre',
+        required:     true,
+        // Sans ça, Better Auth accepte le champ dans /api/auth/update-user :
+        // n'importe quel membre pourrait s'auto-promouvoir admin. Le rôle ne
+        // se fixe que côté serveur (hooks ci-dessous, routes admin).
+        input:        false,
+      },
+    },
+  },
+
+  databaseHooks: {
+    /* ── Première connexion : vérifier l'email + attribuer le rôle ── */
+    user: {
+      create: {
+        before: async (user) => {
+          const role = await checkAllowedEmail(user.email);
+          if (!role) return false;           // email non autorisé
+          return { data: { ...user, role } };
+        },
+      },
+    },
+
+    /* ── Chaque connexion : re-valider + mettre à jour le rôle si changé ─ */
+    session: {
+      create: {
+        before: async (session) => {
+          const [userRows] = await pool.execute(
+            'SELECT email, role FROM `user` WHERE id = ? LIMIT 1',
+            [session.userId]
+          );
+          if (!userRows.length) return false;
+
+          const { email, role: currentRole } = userRows[0];
+          const newRole = await checkAllowedEmail(email);
+          if (!newRole) return false;        // email retiré de la whitelist
+
+          if (currentRole !== newRole) {
+            await pool.execute(
+              'UPDATE `user` SET role = ?, updatedAt = NOW(3) WHERE id = ?',
+              [newRole, session.userId]
+            );
+          }
+
+          return { data: session };
+        },
+      },
+    },
+  },
+});

@@ -1,0 +1,43 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    @apply bg-surface text-ink font-serif;
+    font-size: 19px;
+    line-height: 29px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  [data-theme="sombre"] .logo-clair, [data-theme="clair"] .logo-sombre { display: none; }
+}
+
+@layer components {
+  /* Styles de texte de la charte */
+  .label { @apply font-mono text-[12px] leading-4 font-medium uppercase tracking-[0.08em]; }
+  .kicker { @apply label text-accent-ink; }
+  .display { @apply font-serif font-medium tracking-[-0.01em]; font-size: clamp(52px, 8vw, 104px); line-height: .93; }
+  .h1 { @apply font-serif font-medium text-[40px] leading-[46px] md:text-[48px] md:leading-[52px]; }
+  .h2 { @apply font-serif font-medium text-[32px] leading-[38px]; }
+  .h3 { @apply font-serif font-semibold text-[24px] leading-[30px]; }
+
+  .wrap { @apply mx-auto w-full max-w-site px-6; }
+
+  /* Boutons */
+  .btn { @apply label inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-sm border border-line-strong text-ink no-underline transition-colors; }
+  .btn:hover { @apply border-ink text-ink; }
+  .btn-primary { @apply bg-accent border-accent text-on-accent; }
+  .btn-primary:hover { @apply bg-ink border-ink text-surface; }
+
+  /* Champs */
+  .field { @apply w-full rounded-sm border border-line-strong bg-surface px-4 py-3 text-ink font-serif text-[18px]; }
+  .field::placeholder { color: var(--ink-muted); }
+}

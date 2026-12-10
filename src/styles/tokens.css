@@ -1,0 +1,34 @@
+/* Cyris — variables de la charte graphique (design system « Cyris »). */
+:root, [data-theme="sombre"] {
+  --marine: #13253c;
+  --ambre: #eaa440;
+  --craie: #f3eee5;
+  --lin: #eae2d4;
+  --encre: #0b1626;
+  --surface: var(--marine);
+  --surface-alt: #1c3250;
+  --relief: #2e4462;
+  --ink: var(--craie);
+  --ink-2: var(--lin);
+  --ink-muted: #a3afc0;
+  --accent: var(--ambre);
+  --accent-ink: var(--ambre);
+  --on-accent: var(--marine);
+  --line: #3a5274;
+  --line-strong: #6a7f9e;
+  --focus: var(--accent-ink);
+}
+[data-theme="clair"] {
+  --surface: var(--craie);
+  --surface-alt: var(--lin);
+  --relief: var(--lin);
+  --ink: var(--marine);
+  --ink-2: #2e4462;
+  --ink-muted: #55657c;
+  --accent: var(--ambre);
+  --accent-ink: #8a4f0a;
+  --on-accent: var(--marine);
+  --line: #cfc5b4;
+  --line-strong: #857c6e;
+  --focus: var(--accent-ink);
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 96 400 320" role="img" aria-label="Cyris">
+<title>Cyris</title>
+<line x1="236" y1="256" x2="337.47" y2="155.63" stroke="#55657C" stroke-width="6" stroke-linecap="round"/>
+<line x1="236" y1="256" x2="337.47" y2="356.37" stroke="#55657C" stroke-width="6" stroke-linecap="round"/>
+<line x1="236" y1="256" x2="414.00" y2="256.00" stroke="#55657C" stroke-width="6" stroke-linecap="round"/>
+<path d="M316.31 162.49 A130 130 0 1 0 316.31 349.51" fill="none" stroke="#13253C" stroke-width="40"/>
+<circle cx="337.47" cy="155.63" r="26" fill="#EAA440" stroke="#13253C" stroke-width="7" paint-order="stroke"/>
+<circle cx="337.47" cy="356.37" r="26" fill="#EAA440" stroke="#13253C" stroke-width="7" paint-order="stroke"/>
+<circle cx="414.00" cy="256.00" r="17" fill="#EAA440" stroke="#13253C" stroke-width="7" paint-order="stroke"/>
+<circle cx="236" cy="256" r="54" fill="#13253C"/>
+<polyline points="214,234 238,256 214,278" fill="none" stroke="#F3EEE5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="246" y="268" width="30" height="10" rx="5" fill="#EAA440"/>
+</svg>

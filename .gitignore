@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+
+# Secrets non chiffrés : jamais committer (seul le modèle .example est suivi)
+charts/cyris/secrets/*
+!charts/cyris/secrets/.gitkeep
+!charts/cyris/secrets/*.example.yaml
+*.pem
+
+# Outils locaux
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.config/

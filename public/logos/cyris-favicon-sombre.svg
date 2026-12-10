@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cyris">
+<title>Cyris</title>
+<rect width="512" height="512" rx="96" fill="#13253C"/>
+<g transform="translate(25.60 25.60) scale(0.9)">
+<path d="M316.31 162.49 A130 130 0 1 0 316.31 349.51" fill="none" stroke="#F3EEE5" stroke-width="40"/>
+<circle cx="337.47" cy="155.63" r="26" fill="#EAA440" stroke="#13253C" stroke-width="7" paint-order="stroke"/>
+<circle cx="337.47" cy="356.37" r="26" fill="#EAA440" stroke="#13253C" stroke-width="7" paint-order="stroke"/>
+<circle cx="236" cy="256" r="54" fill="#F3EEE5"/>
+<polyline points="218,232 244,256 218,280" fill="none" stroke="#13253C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
