@@ -25,7 +25,7 @@ const BINARY_UPLOADS = [
 ];
 
 export function allowedOrigins() {
-  return (process.env.ALLOWED_ORIGINS || process.env.BETTER_AUTH_URL || 'https://cyris.fr')
+  return (process.env.ALLOWED_ORIGINS || process.env.BETTER_AUTH_URL || 'https://cyris.zenixweb.fr')
     .split(',')
     .map(o => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);

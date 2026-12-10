@@ -3,8 +3,8 @@
 
 namespace: cyris
 
-# Nom de domaine public du site (à confirmer avant la mise en ligne).
-host: cyris.fr
+# Nom de domaine public du site.
+host: cyris.zenixweb.fr
 
 # Domaines dont les comptes Google peuvent se connecter (rôle « membre »), séparés par des virgules.
 allowedEmailDomains: "guardiaschool.fr"
