@@ -7,7 +7,7 @@ const bureau = [
   {
     nom: 'Enzo',
     role: 'Président',
-    photo: '/equipe/enzo.webp',
+    photo: '/photos-equipe/enzo.webp',
     desc: "Enzo représente l'association et coordonne ses activités, des projets aux relations avec l'école. Il a aussi conçu l'identité visuelle et le site de Cyris.",
   },
   {
@@ -19,7 +19,7 @@ const bureau = [
   {
     nom: 'Raphaël',
     role: 'Secrétaire',
-    photo: '/equipe/raphael.webp',
+    photo: '/photos-equipe/raphael.webp',
     desc: "Raphaël s'occupe des démarches officielles, des procès-verbaux et du registre des membres. Il est déjà secrétaire de deux autres associations.",
   },
   {
