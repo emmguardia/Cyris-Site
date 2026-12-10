@@ -7,7 +7,7 @@ const bureau = [
   {
     nom: 'Enzo',
     role: 'Président',
-    photo: '/photos-equipe/enzo.webp',
+    photo: '/photos-equipe/enzo.webp?v=2',
     desc: "Enzo représente l'association et coordonne ses activités, des projets aux relations avec l'école. Il a aussi conçu l'identité visuelle et le site de Cyris.",
   },
   {
