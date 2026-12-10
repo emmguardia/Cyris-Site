@@ -3,6 +3,7 @@ const links = [
   { href: '/equipe',  label: 'Notre équipe' },
   { href: '/contact', label: 'Contact' },
   { href: '/faq',     label: 'FAQ' },
+  { href: '/confidentialite', label: 'Confidentialité' },
 ];
 
 export default function Footer() {

@@ -9,6 +9,7 @@ const Login   = lazy(() => import('./pages/Login'));
 const Detail  = lazy(() => import('./pages/Detail'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Admin   = lazy(() => import('./pages/Admin'));
+const Confidentialite = lazy(() => import('./pages/Confidentialite'));
 
 function PageLoader() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
   else if (path === '/faq')     Page = FAQ;
   else if (path === '/login')   Page = Login;
   else if (path === '/mon-espace') Page = Dashboard;
+  else if (path === '/confidentialite') Page = Confidentialite;
   else if (path === '/admin' || path.startsWith('/admin/')) Page = Admin;
   else                          Page = Home;
 
