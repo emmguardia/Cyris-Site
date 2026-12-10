@@ -4,3 +4,5 @@ metadata:
   name: {{ .Values.namespace }}
   labels:
     {{- include "cyris.labels" . | nindent 4 }}
+    # Autorise l'accès à Galera (NetworkPolicy du namespace database)
+    access-db: allowed
