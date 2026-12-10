@@ -10,7 +10,7 @@ host: cyris.zenixweb.fr
 allowedEmailDomains: "guardiaschool.fr"
 
 frontend:
-  image: ghcr.io/emmguardia/cyris-front@sha256:15fe699c5d89b004fabfc04ce1ad9250a0c4062c48aef0f783b78f20fd1a222b
+  image: ghcr.io/emmguardia/cyris-front@sha256:ee7b89a32a251787a183415249be0b27be5a40a61272cc97c963e3e901a9c5b5
   imagePullPolicy: IfNotPresent
   replicas: 2
   strategy:
@@ -27,7 +27,7 @@ frontend:
       memory: "64Mi"
 
 backend:
-  image: ghcr.io/emmguardia/cyris-back@sha256:e95aea210922d40c182737308a3d864b56d3421e0fe99871622e6e4ddc1eeca0
+  image: ghcr.io/emmguardia/cyris-back@sha256:33da14eb449fd6d2a5117b20c328eec930b82f10616d5184920d995c310e4302
   imagePullPolicy: IfNotPresent
   replicas: 2
   port: 3000
