@@ -1,0 +1,41 @@
+{
+  "siteUrl": "https://cyris.zenixweb.fr",
+  "siteName": "Cyris",
+  "ogImage": "",
+  "routes": {
+    "/": {
+      "title": "Cyris · Association étudiante tech, Lyon",
+      "description": "Cyris, l'association des étudiants des écoles de Quest Education Group qui montent, administrent et défendent leur propre infrastructure."
+    },
+    "/cours-projets": {
+      "title": "Cours et projets · Cyris",
+      "description": "Les cours donnés entre étudiants et les projets montés sur l'infrastructure de Cyris, avec leurs schémas et leur documentation."
+    },
+    "/equipe": {
+      "title": "L'équipe · Cyris",
+      "description": "Des étudiants de Guardia Cybersecurity School qui font tourner Cyris, sur le campus de Lyon."
+    },
+    "/faq": {
+      "title": "Questions fréquentes · Cyris",
+      "description": "Les questions qu'on nous pose sur Cyris, l'association étudiante tech de Lyon."
+    },
+    "/contact": {
+      "title": "Contact · Cyris",
+      "description": "Une question sur l'asso, une idée de projet, d'atelier ou de partenariat : écris à Cyris, on lit tous les messages."
+    },
+    "/confidentialite": {
+      "title": "Confidentialité · Cyris",
+      "description": "Les données gardées par le site de Cyris, et ce que tu peux demander."
+    }
+  },
+  "dynamic": {
+    "/projet": {
+      "title": "Projet · Cyris",
+      "description": "Un projet monté par les étudiants de Cyris."
+    },
+    "/cours": {
+      "title": "Cours · Cyris",
+      "description": "Un cours donné entre étudiants de Cyris."
+    }
+  }
+}

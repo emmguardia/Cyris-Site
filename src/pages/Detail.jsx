@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Layout from '../components/Layout';
 import { initiales } from '../data/catalogue';
 import { useFiche } from '../lib/catalogue';
@@ -14,6 +15,10 @@ function DownloadIcon() {
 export default function Detail({ type }) {
   const id = new URLSearchParams(window.location.search).get('id');
   const { loading, item } = useFiche(type, id);
+
+  useEffect(() => {
+    if (item?.titre) document.title = `${item.titre} · Cyris`;
+  }, [item]);
 
   if (loading) return <Layout><div className="wrap py-24 text-ink-muted">Chargement…</div></Layout>;
 
